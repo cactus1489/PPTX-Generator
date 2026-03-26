@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas PPTX Editor (Canva Style)</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Fabric.js for Canvas Rendering, Drag & Drop, Editing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 상단 헤더 -->
+        <header class="top-bar">
+            <h1>Web PPTX Editor</h1>
+            <div class="actions">
+                <button id="btn-undo" class="btn icon-btn" title="Undo (Ctrl+Z)">↺ 실행 취소</button>
+                <button id="btn-redo" class="btn icon-btn" title="Redo (Ctrl+Y)">↻ 다시 실행</button>
+                <button id="btn-export" class="btn primary-btn">내보내기 (PPTX)</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- 왼쪽 도구 패널 -->
+            <aside class="toolbar left-toolbar">
+                <div class="tool-section upload-box">
+                    <h3>이미지 업로드</h3>
+                    <input type="file" id="image-upload" accept="image/*" hidden>
+                    <button class="btn primary-btn w-100" onclick="document.getElementById('image-upload').click()">새 슬라이드 만들기</button>
+                    <p class="tool-desc">이미지를 넣으면 텍스트가 자동 분리됩니다.</p>
+                </div>
+
+                <div class="tool-section">
+                    <h3>배경 제어</h3>
+                    <button class="tool-btn danger-btn" id="btn-remove-bg" style="margin-top: 0;">🗑 배경 이미지 삭제</button>
+                    <p class="tool-desc">슬라이드의 원본 배경을 제거하고 추출된 구성요소만 남깁니다.</p>
+                </div>
+
+                <div class="tool-section">
+                    <h3>도구 추가</h3>
+                    <button class="tool-btn" id="tool-text">📝 텍스트</button>
+                    <button class="tool-btn" id="tool-rect">🟥 사각형</button>
+                    <button class="tool-btn" id="tool-circle">⏺ 원형</button>
+                </div>
+            </aside>
+
+            <!-- 가운데 캔버스 영역 -->
+            <section class="canvas-container-wrapper">
+                <div id="loader" class="hidden">
+                    <div class="spinner"></div>
+                    <p>이미지 분석 및 OCR 추출 중...</p>
+                </div>
+                <div class="canvas-area">
+                    <canvas id="canvas"></canvas>
+                </div>
+            </section>
+
+            <!-- 오른쪽 속성 패널 -->
+            <aside class="toolbar right-toolbar" id="properties-panel">
+                <h3>요소 속성</h3>
+                <div id="no-selection" class="prop-msg">캔버스에서 요소를 선택하세요.</div>
+                
+                <div id="prop-tools" class="hidden">
+                    <div class="prop-group">
+                        <label>색상</label>
+                        <input type="color" id="prop-color">
+                    </div>
+                    <div class="prop-group text-only">
+                        <label>폰트 크기</label>
+                        <input type="number" id="prop-fontsize" min="10" max="240">
+                    </div>
+                    
+                    <button id="btn-delete" class="btn danger-btn w-100">요소 삭제하기</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
